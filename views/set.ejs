@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Set Details</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+</head>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    fetch("https://dummyjson.com/quotes/random")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("quote").innerHTML = `"${data.quote}" — ${data.author}`;
+      });
+  });
+</script>
+
+
+<body>
+  <%- include('partials/navbar', { page: '' }) %>
+
+  <h1><%= set.name %></h1>
+  <p style="margin-left: 10px;">Below, you will find detailed information about the set:</p>
+
+  <img style="margin-left: 10px;" src="<%= set.img_url %>" width="300" /><br />
+  <p style="margin-left: 10px;">Year: <%= set.year %></p>
+  <p style="margin-left: 10px;">Theme: <%= set.Theme.name %></p>
+  <p style="margin-left: 10px;">Parts: <%= set.num_parts %></p>
+  <p style="margin-left: 10px;"><strong>Quote:</strong> <span id="quote"></span></p>
+
+
+  <a style="margin-left: 10px;" href="/lego/deleteSet/<%= set.set_num %>">Delete This Set</a> |
+  <a style="margin-left: 10px;" href="#" onclick="history.back(); return false;">Back</a>
+</body>
+</html>
